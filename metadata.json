@@ -1,0 +1,6 @@
+{
+  "name": "GameHub South Africa",
+  "description": "Private, parent-managed family Minecraft hosting waitlist and compatibility preview for South African families.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
