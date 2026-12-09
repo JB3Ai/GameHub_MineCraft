@@ -16,13 +16,13 @@ export const Footer: React.FC = () => {
               <GameHubLogo variant="horizontal" showTagline />
             </Link>
             <p className="mt-4 text-sm leading-relaxed max-w-md text-[#C5D6CB]">
-              An early South African preview for parent-managed Minecraft multiplayer. Currently in
-              development. No payments or live cloud hosting are active yet.
+              GameHub is being built in South Africa as your family&apos;s own Minecraft cloud.
+              Beta is coming soon, with no payments or live hosting available yet.
             </p>
             <div className="mt-4 text-xs text-[#C5D6CB]">
               <span>Language: English (South Africa)</span>
               <span aria-hidden="true"> · </span>
-              <span>11 spoken SA languages + SASL on our roadmap</span>
+              <span>Additional South African language options planned</span>
             </div>
           </div>
 
@@ -67,7 +67,7 @@ export const Footer: React.FC = () => {
             <ul className="mt-3 space-y-2.5 text-sm">
               <li>
                 <Link to="/beta" className="hover:text-[#F4F8F5] hover:underline">
-                  Join Beta Waitlist
+                  Join the Waitlist
                 </Link>
               </li>
               <li>

@@ -9,20 +9,20 @@ import { CapabilityStatusBadge } from '../components/ui/StatusBadge';
 export const FeaturesPage: React.FC = () => {
   return (
     <MarketingLayout
-      title="Features & Provisional Capability Registry | GameHub"
-      description="Explore GameHub family Minecraft hosting features alongside our transparent provisional engineering status registry."
+      title="Features & Beta Readiness | GameHub South Africa"
+      description="Explore planned GameHub features for South African families alongside an honest look at what is ready for beta testing."
     >
       <section className="bg-[#111C16] border-b border-[#2F4F3D] py-12 sm:py-16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-5 md:px-8 lg:px-10">
           <p className="text-xs sm:text-sm font-semibold text-[#E7BD70]">
-            Features &amp; Build Status
+            Features · Beta Coming Soon
           </p>
           <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#F4F8F5] text-balance max-w-3xl">
-            Every feature backed by an explicit engineering status
+            Everything built for family play, explained honestly
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#C5D6CB] max-w-[65ch] leading-relaxed">
-            We keep local development progress separate from live cloud readiness, so you always know
-            what actually works today.
+            GameHub combines private multiplayer worlds, parent controls and creative exploration,
+            with clear labels showing what is planned for beta and what is still being tested.
           </p>
         </div>
       </section>
@@ -34,14 +34,14 @@ export const FeaturesPage: React.FC = () => {
         <div className="mx-auto max-w-[1200px] px-4 sm:px-5 md:px-8 lg:px-10">
           <div className="max-w-2xl">
             <p className="text-xs sm:text-sm font-semibold text-[#E7BD70]">
-              Engineering Sign-Off Status
+              Feature Status Breakdown
             </p>
             <h2 className="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-balance">
-              Where each feature stands
+              What is planned for beta and beyond
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#C5D6CB]">
-              Every feature below needs formal engineering sign-off before moving from local tests
-              to live cloud hosting.
+              For parents who want the full detail behind our roadmap, each feature below shows what
+              has passed early testing and what still needs confirmation before cloud beta opens.
             </p>
           </div>
 

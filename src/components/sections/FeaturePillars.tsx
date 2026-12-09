@@ -7,14 +7,16 @@ export const FeaturePillars: React.FC = () => {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-5 md:px-8 lg:px-10">
         <div className="max-w-2xl">
           <p className="text-xs sm:text-sm font-semibold text-[#1A6B42]">
-            Three Core Pillars
+            Your Family&apos;s Minecraft Cloud · Planned for Beta
           </p>
           <h2 className="mt-2 text-[28px] sm:text-[34px] lg:text-[42px] font-bold tracking-tight leading-tight text-balance">
-            Play, control, and explore together
+            Different homes. One Minecraft adventure.
           </h2>
           <p className="mt-3 text-base sm:text-lg text-[#2F4538] leading-relaxed">
-            Built for parents who want private multiplayer without fighting routers or server
-            commands. Each card below shows its real build status.
+            Children can explore, build and play together in one private family Minecraft world
+            instead of playing separately. We are working towards compatible Java and Bedrock play
+            across Windows PCs, Macs, iPads and Android tablets, while Xbox, PlayStation and
+            Nintendo Switch are not confirmed for the initial beta.
           </p>
         </div>
 

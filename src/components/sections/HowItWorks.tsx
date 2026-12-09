@@ -12,15 +12,16 @@ export const HowItWorks: React.FC<{ compact?: boolean }> = ({ compact = false })
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs sm:text-sm font-semibold text-[#E7BD70]">
-              How GameHub Will Work
+              Easy for Parents · Beta Coming Soon
             </p>
             <h2 className="mt-2 text-[28px] sm:text-[34px] lg:text-[42px] font-bold tracking-tight leading-tight text-balance">
-              Four steps from parent setup to family play
+              Less setup. More time for Minecraft.
             </h2>
           </div>
           <p className="text-sm text-[#C5D6CB] max-w-md">
-            Cloud hosting is still in development. Here is how setting up and joining a family
-            world will work once beta access opens.
+            GameHub aims to remove the need for parents to set up home routers, keep a computer
+            running or learn server commands. These steps show our intended beta experience, not a
+            live public service yet.
           </p>
         </div>
 

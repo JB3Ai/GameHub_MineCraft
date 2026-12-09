@@ -63,7 +63,7 @@ test('user-facing data modules contain zero em/en dashes, zero AI-slop clichés,
     );
   }
 
-  assert.equal(EN_ZA_COPY.heroHeadline, 'Minecraft together. Without the setup headaches.');
+  assert.equal(EN_ZA_COPY.heroHeadline, "Your family's own Minecraft cloud.");
   assert.equal(EN_ZA_COPY.tagline, 'Their world. Your peace of mind.');
   assert.equal(
     EN_ZA_COPY.disclaimerUppercase,

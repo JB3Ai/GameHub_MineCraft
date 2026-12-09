@@ -20,8 +20,8 @@ export const HomePage: React.FC = () => {
 
   return (
     <MarketingLayout
-      title="GameHub | Private Family Minecraft Hosting for South Africa"
-      description="GameHub is a South African project building private, parent-managed Minecraft worlds for families, with support for compatible Java and Bedrock players. Join the beta waitlist."
+      title="GameHub | Your Family's Own Minecraft Cloud"
+      description="GameHub is being built in South Africa to bring families together in private, parent-managed Minecraft worlds. Beta coming soon. Join the waitlist."
     >
       <Hero />
       <FeaturePillars />
@@ -29,7 +29,7 @@ export const HomePage: React.FC = () => {
       <FamilySafetyPreview />
       <CrossPlayMatrix compact />
       <WorldCatalogue previewLimit={4} />
-      <AiAndIsikoloRoadmap />
+      <AiAndIsikoloRoadmap concise />
       <FAQ />
       <BetaWaitlistBanner />
     </MarketingLayout>

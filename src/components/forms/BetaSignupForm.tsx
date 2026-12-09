@@ -160,8 +160,8 @@ export const BetaSignupForm: React.FC = () => {
           2. Which devices does your family play Minecraft on? (Optional)
         </legend>
         <p className="text-xs text-[#C5D6CB] leading-relaxed">
-          Helps us prioritise beta testing by device. Ticking a device does not mean cloud
-          support is certified yet.
+          Helps us plan which Minecraft devices to prioritise for beta testing. Ticking a device
+          does not confirm launch support yet.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -347,7 +347,7 @@ export const BetaSignupForm: React.FC = () => {
           type="submit"
           className="w-full min-h-[48px] px-6 py-3 rounded-lg bg-[#2DAE6D] hover:bg-[#38C27D] text-[#0B1D13] font-bold text-base transition-colors cursor-pointer"
         >
-          Join the Beta Waitlist
+          Join the Waitlist
         </button>
         <p className="text-xs text-[#C5D6CB] leading-relaxed">
           Public registration will use a secure backend, real email verification, server-side

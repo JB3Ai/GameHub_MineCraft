@@ -18,8 +18,8 @@ export const ContactPage: React.FC = () => {
               Contact GameHub South Africa
             </h1>
             <p className="text-base text-[#C5D6CB] leading-relaxed">
-              Have a question about Java vs. Bedrock compatibility, parent controls, or our
-              upcoming beta? Send a test message in this preview.
+              Have a question about Minecraft devices, cross-play, parent controls or our upcoming
+              beta? Send a test message in this preview.
             </p>
             <div className="rounded-xl bg-[#20372A] border border-[#2F4F3D] p-5 text-sm text-[#C5D6CB] space-y-2">
               <p className="font-semibold text-[#F4F8F5]">Official Contact Notice (Draft)</p>

@@ -10,8 +10,8 @@ export interface WorldCatalogueEntry {
   requiredVersion: string;
   attribution: string;
   persistence: 'Resettable or Persistent' | 'Persistent' | 'Resettable';
-  availability: 'Editorial Preview: Planned for Beta';
-  subscriptionEligibility: 'Planned Family Beta Preview (Free during beta)';
+  availability: 'Planned for Beta';
+  subscriptionEligibility: 'Planned for Beta (Not downloadable yet)';
   description: string;
 }
 
@@ -22,14 +22,14 @@ export const WORLDS_CATALOGUE: readonly WorldCatalogueEntry[] = [
     type: 'Survival',
     thumbnail: '/assets/gamehub/world-survival.webp',
     thumbnailAlt: 'Voxel timber cottage beside a mountain lake and pine forest',
-    supportedEdition: 'Java Edition (local import verified); Bedrock bridging in testing',
+    supportedEdition: 'Java & compatible Bedrock play (testing underway)',
     requiredVersion: 'Java 1.21.x',
-    attribution: 'Original GameHub preview concept · No third-party Marketplace assets',
+    attribution: 'Original GameHub world concept · Not downloadable yet',
     persistence: 'Persistent',
-    availability: 'Editorial Preview: Planned for Beta',
-    subscriptionEligibility: 'Planned Family Beta Preview (Free during beta)',
+    availability: 'Planned for Beta',
+    subscriptionEligibility: 'Planned for Beta (Not downloadable yet)',
     description:
-      'A relaxed survival valley built for cooperative building, shared farms, and unhurried evening play.',
+      'A welcoming survival valley with cosy villages, shared farms and mountain trails made for building together after school.',
   },
   {
     id: 'cape-botanical-sanctuary',
@@ -37,14 +37,14 @@ export const WORLDS_CATALOGUE: readonly WorldCatalogueEntry[] = [
     type: 'Creative',
     thumbnail: '/assets/gamehub/world-creative.webp',
     thumbnailAlt: 'Voxel domed pavilion surrounded by blossom trees and mountain peaks',
-    supportedEdition: 'Java Edition (local import verified)',
+    supportedEdition: 'Java Edition (compatibility testing underway)',
     requiredVersion: 'Java 1.21.x',
-    attribution: 'Original GameHub preview concept · No third-party Marketplace assets',
+    attribution: 'Original GameHub world concept · Not downloadable yet',
     persistence: 'Resettable or Persistent',
-    availability: 'Editorial Preview: Planned for Beta',
-    subscriptionEligibility: 'Planned Family Beta Preview (Free during beta)',
+    availability: 'Planned for Beta',
+    subscriptionEligibility: 'Planned for Beta (Not downloadable yet)',
     description:
-      'A roomy creative sandbox where siblings and parents can build gardens, houses, and redstone projects together.',
+      'A wide creative playground where kids, siblings and friends can build castles, cities, gardens and redstone inventions side by side.',
   },
   {
     id: 'sandstone-temple-quest',
@@ -52,14 +52,14 @@ export const WORLDS_CATALOGUE: readonly WorldCatalogueEntry[] = [
     type: 'Adventure',
     thumbnail: '/assets/gamehub/world-adventure.webp',
     thumbnailAlt: 'Golden voxel temple ruins glowing inside a canyon',
-    supportedEdition: 'Java Edition with Java datapack support (locally documented)',
+    supportedEdition: 'Java Edition (compatibility testing underway)',
     requiredVersion: 'Java 1.21.x',
-    attribution: 'Original GameHub preview concept · No third-party Marketplace assets',
+    attribution: 'Original GameHub world concept · Not downloadable yet',
     persistence: 'Resettable',
-    availability: 'Editorial Preview: Planned for Beta',
-    subscriptionEligibility: 'Planned Family Beta Preview (Free during beta)',
+    availability: 'Planned for Beta',
+    subscriptionEligibility: 'Planned for Beta (Not downloadable yet)',
     description:
-      'A cooperative puzzle and exploration map designed to reset cleanly after a weekend family playthrough.',
+      'A team puzzle and canyon exploration adventure designed to reset cleanly whenever your family wants to play again.',
   },
   {
     id: 'twilight-portal-trial',
@@ -67,14 +67,14 @@ export const WORLDS_CATALOGUE: readonly WorldCatalogueEntry[] = [
     type: 'Challenge',
     thumbnail: '/assets/gamehub/world-challenge.webp',
     thumbnailAlt: 'Lantern-lit stone archway portal beneath twilight mountains',
-    supportedEdition: 'Java Edition with Java datapack support (locally documented)',
+    supportedEdition: 'Java Edition (compatibility testing underway)',
     requiredVersion: 'Java 1.21.x',
-    attribution: 'Original GameHub preview concept · No third-party Marketplace assets',
+    attribution: 'Original GameHub world concept · Not downloadable yet',
     persistence: 'Resettable',
-    availability: 'Editorial Preview: Planned for Beta',
-    subscriptionEligibility: 'Planned Family Beta Preview (Free during beta)',
+    availability: 'Planned for Beta',
+    subscriptionEligibility: 'Planned for Beta (Not downloadable yet)',
     description:
-      'Team obstacle stages and timed challenges made for group play without public server griefing.',
+      'Friendly obstacle courses and timed group challenges built for weekend family play away from public server griefing.',
   },
 ];
 

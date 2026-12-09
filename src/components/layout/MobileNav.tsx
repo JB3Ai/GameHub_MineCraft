@@ -181,7 +181,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
             onClick={onClose}
             className="w-full min-h-[48px] px-5 py-3 rounded-lg bg-[#2DAE6D] hover:bg-[#38C27D] text-[#0B1D13] font-semibold text-base flex items-center justify-center transition-colors"
           >
-            Join Beta Waitlist
+            Join the Waitlist
           </Link>
         </div>
       </div>

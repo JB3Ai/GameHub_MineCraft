@@ -4,7 +4,7 @@ export interface FeaturePillar {
   subtitle: string;
   image: string;
   imageAlt: string;
-  releaseStatus: 'In Testing (Cross-Play) · Local Core Verified' | 'Verified in Local Development' | 'Local Java Imports Verified · Catalogue Planned';
+  releaseStatus: 'Compatibility testing underway' | 'Planned for Beta' | 'Coming Soon';
   bullets: readonly string[];
 }
 
@@ -25,40 +25,40 @@ export const FEATURE_PILLARS: readonly FeaturePillar[] = [
   {
     id: 'play-together',
     title: 'Play Together',
-    subtitle: 'Private family hosting so parents don’t have to mess with routers, port forwarding, or open public lobbies.',
+    subtitle: 'Shared Minecraft adventures for siblings, cousins and friends across different homes.',
     image: '/assets/gamehub/pillar-play.webp',
     imageAlt: 'South African children smiling together in a Minecraft-inspired voxel world',
-    releaseStatus: 'In Testing (Cross-Play) · Local Core Verified',
+    releaseStatus: 'Compatibility testing underway',
     bullets: [
-      'Invite-only family servers with no random public players.',
-      'Local Paper and Bedrock server setups verified in engineering tests.',
-      'Mixed Java and Bedrock cloud cross-play is in testing. Universal device support is not promised.',
+      'Private, invite-only family worlds with no random public players.',
+      'Working towards compatible Java and Bedrock multiplayer across Windows PCs, Macs, iPads and Android tablets.',
+      'Xbox, PlayStation and Nintendo Switch are not confirmed for the initial beta. Universal cross-play is not promised.',
     ],
   },
   {
     id: 'stay-in-control',
     title: 'Stay in Control',
-    subtitle: 'Practical tools for parents to decide who can join, when the world is open, and when play stops.',
+    subtitle: 'Simple tools for parents to manage invitations, approved players and playtime rules.',
     image: '/assets/gamehub/pillar-control.webp',
     imageAlt: 'Parent and child reviewing GameHub family controls together',
-    releaseStatus: 'Verified in Local Development',
+    releaseStatus: 'Planned for Beta',
     bullets: [
-      'Parent-owned family space with approved player allowlists.',
-      'Playtime windows and instant access removal from one place.',
-      'Clear boundary: controls apply to GameHub servers only, alongside Microsoft and device limits.',
+      'Adult-managed family space where you approve every friend and family member.',
+      'Easy playtime boundaries and clear GameHub activity updates in plain language.',
+      'Controls apply to GameHub-managed worlds only and do not replace Microsoft Family Safety or device limits.',
     ],
   },
   {
     id: 'explore-worlds',
-    title: 'Explore Worlds',
-    subtitle: 'Ready-to-play worlds on our roadmap, plus local Java world, resource pack, and datapack imports.',
+    title: 'Your world. Your style.',
+    subtitle: 'Planned Survival, Creative, Adventure and Challenge worlds, plus future creative extras.',
     image: '/assets/gamehub/pillar-worlds.webp',
     imageAlt: 'Sunlit voxel valley with waterfall and glowing portal',
-    releaseStatus: 'Local Java Imports Verified · Catalogue Planned',
+    releaseStatus: 'Planned for Beta',
     bullets: [
-      'Local Java world imports verified; Java resource packs and datapacks locally documented.',
-      'Curated world library planned with options to reset or keep your builds.',
-      'Automatic Bedrock imports and custom skin installation are not available right now.',
+      'Choose from planned worlds or upload compatible Minecraft Java worlds you already own (no automatic Bedrock world imports).',
+      'Future ambition for original and properly licensed skins, outfits, accessories and creative content (not confirmed or included at launch).',
+      'Families may use supported content they already own, subject to compatibility and licensing.',
     ],
   },
 ];
@@ -66,48 +66,48 @@ export const FEATURE_PILLARS: readonly FeaturePillar[] = [
 export const HOW_IT_WORKS_STEPS: readonly JourneyStep[] = [
   {
     stepNumber: '01',
-    title: 'Set up your family space',
+    title: 'Choose a world.',
     description:
-      'A parent or guardian opens a private GameHub family account as the owner (coming in upcoming beta rounds).',
-    statusNote: 'Planned cloud onboarding',
+      'Pick from planned Survival, Creative, Adventure and Challenge worlds, or plan to bring a compatible Minecraft Java world your family already owns.',
+    statusNote: 'Planned for Beta',
   },
   {
     stepNumber: '02',
-    title: 'Choose a world',
+    title: "Set up your family's Minecraft cloud.",
     description:
-      'Pick a planned GameHub world or bring your own Java Edition world, resource pack, or datapack.',
-    statusNote: 'Java local import verified',
+      'A parent or guardian opens a private GameHub space without configuring home routers, running a computer all day or learning server commands.',
+    statusNote: 'Beta coming soon',
   },
   {
     stepNumber: '03',
-    title: 'Approve players',
+    title: 'Invite approved friends and family.',
     description:
-      'Add only trusted family members and invited friends to your allowlist, with your own playtime rules.',
-    statusNote: 'Local enforcement verified',
+      'Add only trusted relatives and friends to your invite list and set clear playtime rules for your home.',
+    statusNote: 'Parent-managed',
   },
   {
     stepNumber: '04',
-    title: 'Connect through Minecraft',
+    title: 'Play on compatible devices.',
     description:
-      'Everyone joins from their supported Minecraft device once hosted beta access opens.',
-    statusNote: 'Waitlist registration open',
+      'Once beta access opens, everyone jumps in from supported Windows PCs, Macs, iPads or Android tablets.',
+    statusNote: 'Compatibility testing underway',
   },
 ];
 
 export const AI_FLOW_STEPS = [
   { step: '01', title: 'Question', detail: 'A parent asks why a world stopped or a pack failed to load.' },
-  { step: '02', title: 'Diagnosis', detail: 'Authorized diagnostics check the server logs for the cause.' },
-  { step: '03', title: 'Suggested Action', detail: 'GameHub suggests a plain-language fix without server jargon.' },
-  { step: '04', title: 'Parent Approval', detail: 'Nothing changes unless the guardian explicitly approves.' },
-  { step: '05', title: 'Verified Outcome', detail: 'The approved change runs and shows a clear result.' },
+  { step: '02', title: 'Check', detail: 'GameHub looks for the cause and translates it into plain language.' },
+  { step: '03', title: 'Suggestion', detail: 'You get a simple recommended fix with no technical jargon.' },
+  { step: '04', title: 'Parent Approval', detail: 'Nothing changes in your world unless a parent approves it first.' },
+  { step: '05', title: 'Clear Result', detail: 'The approved fix runs and shows a straightforward update.' },
 ] as const;
 
 export const ISIKOLO_GOVERNANCE_GATES: readonly string[] = [
-  'Parent or guardian approval before any child takes part',
-  'Strict child privacy protection: no public student leaderboards or data resale',
-  'Identity checks for verified school and reward partners',
-  'Fraud checks on learning triggers before rewards are issued',
-  'Parent-set limits on playtime and how often rewards apply',
+  'Parent or guardian approval before any child joins',
+  'Strong child privacy: no public student leaderboards or data resale',
+  'Verified checks for school and learning partners',
+  'Safeguards before any learning milestone rewards apply',
+  'Parent-set limits on playtime and reward frequency',
   'Formal licensing and partner sign-off before launch',
 ];
 
@@ -116,30 +116,30 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: 'faq-live-now',
     question: 'Can my family host a Minecraft world on GameHub today?',
     answer:
-      'Not yet. GameHub is still in development. Core server controls, parent allowlists, and Java world imports work in local tests, while cloud hosting and mixed cross-play are still being tested. Joining the beta waitlist registers your interest without any payment.',
+      'Not yet. GameHub hosting is coming soon. Cloud hosting and device compatibility are still being prepared before beta access opens. Joining the waitlist registers your interest without any payment or subscription.',
   },
   {
     id: 'faq-imports',
-    question: 'Which Minecraft world and pack imports are currently supported?',
+    question: 'Which Minecraft worlds and custom content can families use?',
     answer:
-      'Right now our tested scope covers Java Edition world imports and locally documented Java resource packs and datapacks. Automatic Bedrock world imports and custom skin installation are not available.',
+      'GameHub plans to offer Survival, Creative, Adventure and Challenge worlds, along with support for uploading compatible Minecraft Java worlds and supported packs you already own, subject to compatibility and licensing. Automatic Bedrock world imports are not supported, and any future skins, outfits or accessories are not yet confirmed or included at launch.',
   },
   {
     id: 'faq-crossplay',
-    question: 'Will iPad, Android, and consoles automatically work together?',
+    question: 'Will iPad, Android, PC and consoles automatically work together?',
     answer:
-      'We do not promise universal cross-play. Java PC and local Bedrock PC servers are verified in local tests. Android and iOS hosted joining are still in testing and not yet cloud-certified, and PlayStation, Xbox, and Nintendo Switch remain unsupported because consoles restrict custom server addresses.',
+      'We do not promise universal cross-play. GameHub is working towards compatible Java and Bedrock multiplayer across Windows PCs, Macs, iPads and Android tablets. Xbox consoles, PlayStation and Nintendo Switch are not confirmed for the initial beta because consoles restrict custom server connections.',
   },
   {
     id: 'faq-safety-scope',
     question: 'Do GameHub parental controls replace Microsoft Family Safety or device screen time?',
     answer:
-      'No. GameHub controls only manage your GameHub server: who can join, when the server is open, and what session activity is shown. We still recommend keeping Microsoft account multiplayer settings and device screen limits in place.',
+      'No. GameHub parental controls apply to GameHub-managed worlds only, such as approved invitations, playtime rules and GameHub activity information. They do not replace Microsoft Family Safety, device screen-time settings or parental supervision.',
   },
   {
     id: 'faq-beta-eligibility',
-    question: 'Why must beta waitlist registrants be 18 or older?',
+    question: 'Why must waitlist sign-ups be 18 or older?',
     answer:
-      'Initial beta access is restricted to adult parents and guardians (18+) so a responsible adult manages account creation, terms, and family approvals. We never collect children’s names or Minecraft usernames on the waitlist form.',
+      'Waitlist registration is restricted to adult parents and guardians (18+) so a responsible adult handles account setup, privacy notices and player invitations. We never ask for children’s names or Minecraft usernames on the waitlist.',
   },
 ];

@@ -13,20 +13,21 @@ export const CompatibilityPage: React.FC = () => {
 
   return (
     <MarketingLayout
-      title="Device Compatibility Matrix | GameHub South Africa"
-      description="Check factual device support states across Java PC, Windows Bedrock, Android, iPad, and gaming consoles."
+      title="Device Compatibility Guide | GameHub South Africa"
+      description="Compare Minecraft Java and Bedrock devices for GameHub beta testing, including Windows PCs, Macs, iPads, Android tablets and consoles."
     >
       <section className="bg-[#111C16] border-b border-[#2F4F3D] py-12 sm:py-16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-5 md:px-8 lg:px-10">
           <p className="text-xs sm:text-sm font-semibold text-[#E7BD70]">
-            Device Support · Engineering Status
+            Device Guide · Compatibility Testing Underway
           </p>
           <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#F4F8F5] text-balance max-w-3xl">
-            Verified device &amp; edition compatibility
+            Check which family devices fit Java or Bedrock
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#C5D6CB] max-w-[65ch] leading-relaxed">
-            Each device type is tested on its own. Console support is separate from Android or iOS
-            mobile support, and local tests do not mean cloud hosting is live yet.
+            GameHub is working towards compatible Java and Bedrock multiplayer across Windows PCs,
+            Macs, iPads and Android tablets. Universal cross-play is not promised, and Xbox,
+            PlayStation and Nintendo Switch are not confirmed for the initial beta.
           </p>
         </div>
       </section>
@@ -36,11 +37,13 @@ export const CompatibilityPage: React.FC = () => {
       <section className="bg-[#111C16] text-[#F4F8F5] py-12 border-b border-[#2F4F3D]">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-5 md:px-8 lg:px-10">
           <div className="rounded-xl bg-[#20372A] border border-[#2F4F3D] p-6">
-            <h2 className="text-lg font-bold">Content &amp; World Import Support</h2>
+            <h2 className="text-lg font-bold">Your Worlds &amp; Content</h2>
             <p className="mt-2 text-sm text-[#C5D6CB] leading-relaxed">
-              Verified locally: <strong className="text-[#F4F8F5]">Java world imports</strong>.
-              Documented locally: <strong className="text-[#F4F8F5]">Java resource packs and datapacks</strong>.
-              Not available: automatic Bedrock world imports or custom skin installation.
+              Families will be able to upload compatible{' '}
+              <strong className="text-[#F4F8F5]">Minecraft Java worlds</strong> and use supported
+              content they already own, subject to compatibility and licensing. Automatic Bedrock
+              world imports are not supported, and Minecraft itself must be owned separately on each
+              device.
             </p>
           </div>
         </div>

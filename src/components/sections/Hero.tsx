@@ -36,6 +36,9 @@ export const Hero: React.FC = () => {
               <p className="text-base sm:text-lg leading-relaxed text-[#C5D6CB] max-w-[58ch]">
                 {EN_ZA_COPY.heroSubcopy}
               </p>
+              <p className="text-sm sm:text-base leading-relaxed text-[#C5D6CB] max-w-[58ch]">
+                {EN_ZA_COPY.heroSubcopySecondary}
+              </p>
               <p className="text-sm font-medium text-[#E9F1EB]">
                 {EN_ZA_COPY.tagline}
               </p>
@@ -51,8 +54,8 @@ export const Hero: React.FC = () => {
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
               <Link
-                to="/compatibility"
-                onClick={() => trackEvent('hero_cta_click', '/', { target: 'compatibility' })}
+                to="/how-it-works"
+                onClick={() => trackEvent('hero_cta_click', '/', { target: 'how_it_works' })}
                 className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-lg border border-[#2F4F3D] bg-[#20372A]/95 hover:bg-[#284434] text-[#F4F8F5] font-semibold text-base whitespace-nowrap transition-colors"
               >
                 {EN_ZA_COPY.heroSecondaryCta}
@@ -66,11 +69,11 @@ export const Hero: React.FC = () => {
               </li>
               <li className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#2DAE6D] shrink-0" aria-hidden="true" />
-                <span>Private &amp; parent-managed</span>
+                <span>Private family worlds</span>
               </li>
               <li className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#E7BD70] shrink-0" aria-hidden="true" />
-                <span>Free adult beta waitlist</span>
+                <span>Simple parent controls</span>
               </li>
             </ul>
           </div>
@@ -94,8 +97,8 @@ export const Hero: React.FC = () => {
               </div>
 
               <div className="px-4 py-3 bg-[#17291F] border-t border-[#2F4F3D] flex flex-wrap items-center justify-between gap-2 text-xs text-[#C5D6CB]">
-                <span className="font-medium text-[#E7BD70]">Development Preview</span>
-                <span>Hosted service not live yet: waitlist open for 18+ parents</span>
+                <span className="font-medium text-[#E7BD70]">Beta Coming Soon</span>
+                <span>{EN_ZA_COPY.heroAvailabilityNote}</span>
               </div>
             </div>
           </div>

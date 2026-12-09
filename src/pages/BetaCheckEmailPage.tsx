@@ -107,7 +107,7 @@ export const BetaCheckEmailPage: React.FC = () => {
             <div className="rounded-xl bg-[#20372A] border border-[#2F4F3D] p-5 text-sm text-[#C5D6CB]">
               No active simulated token is attached to this navigation state.{' '}
               <Link to="/beta" className="underline text-[#2DAE6D] font-semibold">
-                Return to the Beta Waitlist form
+                Return to the Waitlist form
               </Link>{' '}
               to generate a simulated verification link.
             </div>

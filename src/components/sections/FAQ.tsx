@@ -42,7 +42,7 @@ export const FAQ: React.FC<FAQProps> = ({ showHeader = true }) => {
           <>
             <p className="text-xs sm:text-sm font-semibold text-[#E7BD70]">Common Questions</p>
             <h2 className="mt-2 text-[28px] sm:text-[34px] lg:text-[42px] font-bold tracking-tight leading-tight text-balance">
-              Straight answers for South African parents
+              Straight answers for parents
             </h2>
           </>
         )}

@@ -9,14 +9,16 @@ export const BetaWaitlistBanner: React.FC = () => {
         <div className="rounded-2xl bg-[#111C16] border border-[#2F4F3D] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <p className="text-xs sm:text-sm font-semibold text-[#E7BD70]">
-              Free Adult Beta Waitlist (18+)
+              Beta Coming Soon · Join the Waitlist
             </p>
             <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-balance">
-              Help test private family Minecraft hosting in South Africa
+              Built in South Africa. Made for families everywhere.
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#C5D6CB] leading-relaxed">
-              No card details needed and no live server starts today. Leave an adult email and
-              optional device info to hear when beta testing opens.
+              GameHub is being designed with South African families in mind, prioritising simple
+              setup, understandable instructions and accessible parent controls. English (South
+              Africa) is active now, with additional South African language options planned. Be
+              first to hear when GameHub launches.
             </p>
           </div>
 
@@ -25,7 +27,7 @@ export const BetaWaitlistBanner: React.FC = () => {
               to="/beta"
               className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-lg bg-[#2DAE6D] hover:bg-[#38C27D] text-[#0B1D13] font-bold text-base whitespace-nowrap transition-colors"
             >
-              <span>Join the Beta Waitlist</span>
+              <span>Join the Waitlist</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
