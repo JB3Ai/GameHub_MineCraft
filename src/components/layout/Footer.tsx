@@ -121,6 +121,11 @@ export const Footer: React.FC = () => {
             content or official Mojang assets are offered here.
           </p>
         </div>
+
+        <div className="mt-6 pt-4 border-t border-[#2F4F3D]/60 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] leading-relaxed text-[#8FA698]">
+          <p>© 2026 JB³. All rights reserved.</p>
+          <p className="tabular-nums tracking-wide">JB³ | BUILD {__APP_BUILD_REF__}</p>
+        </div>
       </div>
     </footer>
   );
