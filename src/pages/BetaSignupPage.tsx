@@ -24,7 +24,7 @@ export const BetaSignupPage: React.FC = () => {
 
             <div className="rounded-xl bg-[#20372A] border border-[#2F4F3D] p-5 space-y-2.5 text-sm text-[#C5D6CB]">
               <h2 className="text-base font-bold text-[#F4F8F5]">What happens when you join</h2>
-              <p>• No payment or card details are needed during the beta.</p>
+              <p>• Your waitlist spot is saved securely with zero payment or card details.</p>
               <p>• No live Minecraft world is created today while testing wraps up.</p>
               <p>• We never ask for children’s names or Minecraft gamer tags here.</p>
               <p>• Marketing updates need separate optional consent and start unchecked.</p>

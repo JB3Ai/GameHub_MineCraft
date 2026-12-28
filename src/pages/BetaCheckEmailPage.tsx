@@ -9,6 +9,8 @@ import {
 } from '../utils/betaSimulation';
 
 interface CheckEmailState {
+  mode?: 'firestore' | 'simulated';
+  entryId?: string;
   ackMessage?: string;
   simulatedPreviewToken?: string;
   simulatedExpiryIso?: string;
@@ -21,6 +23,7 @@ export const BetaCheckEmailPage: React.FC = () => {
   const [expiredSimulated, setExpiredSimulated] = useState(false);
 
   const token = state.simulatedPreviewToken;
+  const isFirestoreSaved = state.mode === 'firestore';
 
   const handleSimulateExpiry = () => {
     if (!token) return;
@@ -30,8 +33,12 @@ export const BetaCheckEmailPage: React.FC = () => {
 
   return (
     <MarketingLayout
-      title="Check Your Email | GameHub Beta Waitlist"
-      description="Waitlist registration acknowledgement and simulated verification link for the GameHub development preview."
+      title={
+        isFirestoreSaved
+          ? "You're on the Waitlist | GameHub South Africa"
+          : 'Check Your Email | GameHub Beta Waitlist'
+      }
+      description="Waitlist registration acknowledgement for GameHub South Africa."
     >
       <section className="bg-[#111C16] py-14 sm:py-20">
         <div className="mx-auto max-w-[760px] px-4 sm:px-5 md:px-8 space-y-6">
@@ -40,10 +47,14 @@ export const BetaCheckEmailPage: React.FC = () => {
               <MailCheck className="w-7 h-7 text-[#2DAE6D] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <p className="text-xs font-semibold text-[#E7BD70]">
-                  Privacy-Preserving Waitlist Acknowledgement
+                  {isFirestoreSaved
+                    ? 'Waitlist Entry Saved'
+                    : 'Privacy-Preserving Waitlist Acknowledgement'}
                 </p>
                 <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-[#F4F8F5]">
-                  Check your email to confirm
+                  {isFirestoreSaved
+                    ? "You're on the GameHub waitlist"
+                    : 'Check your email to confirm'}
                 </h1>
               </div>
             </div>
@@ -51,13 +62,40 @@ export const BetaCheckEmailPage: React.FC = () => {
             <p className="text-base text-[#C5D6CB] leading-relaxed">
               {state.ackMessage ?? UNIFORM_WAITLIST_ACK}
             </p>
+            {isFirestoreSaved && state.entryId && (
+              <p className="text-xs text-[#A8ECC8] tabular-nums">
+                Reference: <span className="font-mono">{state.entryId}</span>
+              </p>
+            )}
             <p className="text-xs text-[#C5D6CB]">
-              For privacy, this confirmation is identical whether or not that email address was
-              already on the list.
+              For privacy, waitlist records are write-only and cannot be looked up publicly from
+              this browser.
             </p>
           </div>
 
-          {token ? (
+          {isFirestoreSaved ? (
+            <div className="rounded-2xl bg-[#17291F] border border-[#2F4F3D] p-6 sm:p-8 space-y-4">
+              <h2 className="text-lg font-bold text-[#F4F8F5]">What happens next</h2>
+              <p className="text-sm text-[#C5D6CB] leading-relaxed">
+                We&apos;ll send invitations in stages once GameHub beta hosting opens. You can
+                explore planned worlds or check device compatibility while you wait.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link
+                  to="/worlds"
+                  className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-[#2DAE6D] hover:bg-[#38C27D] text-[#0B1D13] font-semibold text-sm transition-colors"
+                >
+                  Explore Planned Worlds
+                </Link>
+                <Link
+                  to="/compatibility"
+                  className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg border border-[#2F4F3D] bg-[#111C16] hover:bg-[#20372A] text-[#F4F8F5] text-sm font-semibold transition-colors"
+                >
+                  Check Device Compatibility
+                </Link>
+              </div>
+            </div>
+          ) : token ? (
             <div className="rounded-2xl bg-[#17291F] border border-[#E7BD70]/50 p-6 sm:p-8 space-y-4">
               <p className="text-xs font-semibold text-[#E7BD70]">
                 Development Preview Only: Simulated Email Inbox
@@ -105,11 +143,11 @@ export const BetaCheckEmailPage: React.FC = () => {
             </div>
           ) : (
             <div className="rounded-xl bg-[#20372A] border border-[#2F4F3D] p-5 text-sm text-[#C5D6CB]">
-              No active simulated token is attached to this navigation state.{' '}
+              No active waitlist submission is attached to this page.{' '}
               <Link to="/beta" className="underline text-[#2DAE6D] font-semibold">
                 Return to the Waitlist form
               </Link>{' '}
-              to generate a simulated verification link.
+              to register your interest.
             </div>
           )}
         </div>

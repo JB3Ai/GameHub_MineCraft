@@ -94,7 +94,7 @@ export const CrossPlayMatrix: React.FC<{ compact?: boolean }> = ({ compact = fal
           <div
             role="group"
             aria-label="Filter compatibility by device category"
-            className="flex flex-wrap gap-1.5 p-1 rounded-lg bg-[#D6E6DC] border border-[#C4D6CA]"
+            className="flex flex-wrap lg:flex-nowrap shrink-0 gap-1.5 p-1 rounded-lg bg-[#D6E6DC] border border-[#C4D6CA]"
           >
             {FILTER_TABS.map((tab) => {
               const selected = activeFilter === tab.id;
@@ -158,43 +158,65 @@ export const CrossPlayMatrix: React.FC<{ compact?: boolean }> = ({ compact = fal
         <div className="mt-8 hidden md:block rounded-xl overflow-hidden border border-[#C4D6CA] bg-[#F5F9F6]">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#C4D6CA] bg-[#DDEAE1] text-xs font-semibold text-[#101A14]">
-                <th className="py-3.5 px-4">Device</th>
-                <th className="py-3.5 px-4">Edition</th>
-                <th className="py-3.5 px-4">How Players Join</th>
-                <th className="py-3.5 px-4">Beta Status</th>
-                <th className="py-3.5 px-4">Good to Know</th>
-              </tr>
+              {compact ? (
+                <tr className="border-b border-[#C4D6CA] bg-[#DDEAE1] text-xs font-semibold text-[#101A14]">
+                  <th className="py-3.5 px-4">Device</th>
+                  <th className="py-3.5 px-4">Status</th>
+                  <th className="py-3.5 px-4">Key Note</th>
+                </tr>
+              ) : (
+                <tr className="border-b border-[#C4D6CA] bg-[#DDEAE1] text-xs font-semibold text-[#101A14]">
+                  <th className="py-3.5 px-4">Device</th>
+                  <th className="py-3.5 px-4">Edition</th>
+                  <th className="py-3.5 px-4">How Players Join</th>
+                  <th className="py-3.5 px-4">Beta Status</th>
+                  <th className="py-3.5 px-4">Good to Know</th>
+                </tr>
+              )}
             </thead>
             <tbody className="divide-y divide-[#C4D6CA] text-sm">
               {rows.slice(0, compact ? 6 : rows.length).map((row) => {
                 const parentNote = compact ? COMPACT_PARENT_NOTES[row.id] : undefined;
                 const compactBadge = COMPACT_PARENT_BADGES[row.factualState];
+                if (compact) {
+                  return (
+                    <tr key={row.id} className="align-top">
+                      <td className="py-4 px-4">
+                        <p className="font-semibold text-[#101A14]">{row.device}</p>
+                        <p className="mt-0.5 text-xs text-[#2F4538]">{row.edition}</p>
+                      </td>
+                      <td className="py-4 px-4 whitespace-nowrap text-xs font-semibold">
+                        <span
+                          className={
+                            compactBadge.statusCode === 'in_testing'
+                              ? 'text-[#6B4A08]'
+                              : compactBadge.statusCode === 'unsupported'
+                                ? 'text-[#7D1F25]'
+                                : 'text-[#1A6B42]'
+                          }
+                        >
+                          {compactBadge.label}
+                        </span>
+                      </td>
+                      <td className="py-4 px-4 text-sm leading-relaxed text-[#2F4538]">
+                        {parentNote ? parentNote.note : row.knownLimitations}
+                      </td>
+                    </tr>
+                  );
+                }
                 return (
                   <tr key={row.id} className="align-top">
                     <td className="py-4 px-4 font-semibold text-[#101A14]">{row.device}</td>
                     <td className="py-4 px-4 text-[#2F4538] whitespace-nowrap">{row.edition}</td>
                     <td className="py-4 px-4 text-[#2F4538]">
-                      <p className="text-[#101A14] font-medium">
-                        {parentNote ? parentNote.joining : row.joiningMethod}
-                      </p>
-                      <p className="mt-1 text-xs text-[#1A6B42]">
-                        {parentNote ? parentNote.label : row.provisionalLabel}
-                      </p>
+                      <p className="text-[#101A14] font-medium">{row.joiningMethod}</p>
+                      <p className="mt-1 text-xs text-[#1A6B42]">{row.provisionalLabel}</p>
                     </td>
                     <td className="py-4 px-4">
-                      {compact ? (
-                        <CapabilityStatusBadge
-                          statusCode={compactBadge.statusCode}
-                          label={compactBadge.label}
-                          onLightSurface
-                        />
-                      ) : (
-                        <MatrixStateBadge state={row.factualState} onLightSurface />
-                      )}
+                      <MatrixStateBadge state={row.factualState} onLightSurface />
                     </td>
                     <td className="py-4 px-4 text-xs leading-relaxed text-[#2F4538]">
-                      {parentNote ? parentNote.note : row.knownLimitations}
+                      {row.knownLimitations}
                     </td>
                   </tr>
                 );

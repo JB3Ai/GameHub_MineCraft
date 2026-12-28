@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "WaitlistEntry": {
+      "title": "WaitlistEntry",
+      "description": "Adult parent or guardian beta waitlist registration submitted via the public marketing website.",
+      "type": "object",
+      "properties": {
+        "emailNormalized": {
+          "type": "string",
+          "format": "email",
+          "description": "Lowercase trimmed adult email address (no child details).",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+        },
+        "selectedDevices": {
+          "type": "array",
+          "description": "Optional allowlisted Minecraft device identifiers (at most 7 entries)."
+        },
+        "isAdultConfirmed": {
+          "type": "boolean",
+          "description": "Required confirmation that the registrant is 18 years or older."
+        },
+        "acceptedTermsAndPrivacy": {
+          "type": "boolean",
+          "description": "Required acknowledgement of draft beta terms and privacy notice."
+        },
+        "marketingOptIn": {
+          "type": "boolean",
+          "description": "Independent optional marketing email consent (defaults to false)."
+        },
+        "humanCheckConfirmed": {
+          "type": "boolean",
+          "description": "Client-side pre-launch human verification checkbox flag."
+        },
+        "status": {
+          "type": "string",
+          "description": "Initial server-side waitlist state enforced on create.",
+          "enum": ["waitlist_received", "reviewed", "invited"]
+        },
+        "source": {
+          "type": "string",
+          "description": "Submission source identifier.",
+          "enum": ["web_marketing"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp enforced via request.time on creation."
+        }
+      },
+      "required": [
+        "emailNormalized",
+        "selectedDevices",
+        "isAdultConfirmed",
+        "acceptedTermsAndPrivacy",
+        "marketingOptIn",
+        "humanCheckConfirmed",
+        "status",
+        "source",
+        "createdAt"
+      ]
+    },
+    "UnsubscribeRequest": {
+      "title": "UnsubscribeRequest",
+      "description": "Marketing email opt-out request submitted by an adult parent or guardian.",
+      "type": "object",
+      "properties": {
+        "emailNormalized": {
+          "type": "string",
+          "format": "email",
+          "description": "Lowercase trimmed email address requesting marketing opt-out.",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Initial opt-out processing state.",
+          "enum": ["opt_out_requested", "processed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp enforced via request.time on creation."
+        }
+      },
+      "required": ["emailNormalized", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/waitlistEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/WaitlistEntry" },
+      "description": "Write-only public adult beta waitlist submissions; read/list/update/delete restricted strictly to verified admin."
+    },
+    "/unsubscribeRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/UnsubscribeRequest" },
+      "description": "Write-only public marketing opt-out requests; read/list/update/delete restricted strictly to verified admin."
+    }
+  }
+}

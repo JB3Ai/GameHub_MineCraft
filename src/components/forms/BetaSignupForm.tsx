@@ -4,12 +4,11 @@ import { AlertCircle, ShieldCheck } from 'lucide-react';
 import {
   BETA_DEVICE_OPTIONS,
   clearSatisfiedBetaErrors,
-  getBrowserStorage,
-  submitBetaWaitlist,
   type BetaDeviceId,
   type BetaFormInput,
   type BetaValidationErrors,
 } from '../../utils/betaSimulation';
+import { persistBetaWaitlistEntry } from '../../services/waitlistService';
 import { useConsent } from '../layout/ConsentContext';
 
 export const BetaSignupForm: React.FC = () => {
@@ -24,6 +23,8 @@ export const BetaSignupForm: React.FC = () => {
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [humanCheckConfirmed, setHumanCheckConfirmed] = useState(false);
   const [errors, setErrors] = useState<BetaValidationErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const markStarted = () => {
     if (!startedRef.current) {
@@ -53,31 +54,44 @@ export const BetaSignupForm: React.FC = () => {
     );
   };
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    const result = submitBetaWaitlist(buildInput(), getBrowserStorage());
+    if (isSubmitting) return;
 
-    if (!result.ok) {
-      setErrors(result.errors ?? {});
-      return;
+    setSubmitError(null);
+    setIsSubmitting(true);
+
+    try {
+      const result = await persistBetaWaitlistEntry(buildInput());
+
+      if (!result.ok) {
+        setErrors(result.errors ?? {});
+        return;
+      }
+
+      setErrors({});
+      trackEvent('beta_signup_submit', '/beta', {
+        deviceCount: String(selectedDevices.length),
+        marketingOptIn,
+      });
+      if (marketingOptIn) {
+        trackEvent('marketing_consent_changed', '/beta', { optedIn: true });
+      }
+
+      navigate('/beta/check-email', {
+        state: {
+          mode: 'firestore',
+          entryId: result.entryId,
+          ackMessage: result.acknowledgementMessage,
+        },
+      });
+    } catch {
+      setSubmitError(
+        'We could not save your waitlist request right now. Please check your connection and try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
     }
-
-    setErrors({});
-    trackEvent('beta_signup_submit', '/beta', {
-      deviceCount: String(selectedDevices.length),
-      marketingOptIn,
-    });
-    if (marketingOptIn) {
-      trackEvent('marketing_consent_changed', '/beta', { optedIn: true });
-    }
-
-    navigate('/beta/check-email', {
-      state: {
-        ackMessage: result.acknowledgementMessage,
-        simulatedPreviewToken: result.simulatedPreviewToken,
-        simulatedExpiryIso: result.simulatedExpiryIso,
-      },
-    });
   };
 
   const errorCount = Object.keys(errors).length;
@@ -88,18 +102,29 @@ export const BetaSignupForm: React.FC = () => {
       noValidate
       className="rounded-2xl bg-[#20372A] border border-[#2F4F3D] p-5 sm:p-8 space-y-6"
     >
-      <div className="rounded-xl bg-[#111C16] border border-[#E7BD70]/50 p-4 text-xs sm:text-sm text-[#F4F8F5] flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-[#E7BD70] shrink-0 mt-0.5" aria-hidden="true" />
+      <div className="rounded-xl bg-[#111C16] border border-[#2DAE6D]/40 p-4 text-xs sm:text-sm text-[#F4F8F5] flex items-start gap-3">
+        <ShieldCheck className="w-5 h-5 text-[#2DAE6D] shrink-0 mt-0.5" aria-hidden="true" />
         <div>
-          <p className="font-semibold text-[#E7BD70]">
-            Development Preview: Simulated Waitlist Only
+          <p className="font-semibold text-[#A8ECC8]">
+            Secure Waitlist Storage Active
           </p>
           <p className="mt-1 text-[#C5D6CB] leading-relaxed">
-            This local preview simulates email verification in your browser without sending real
-            emails, taking payments, or starting a live Minecraft server.
+            Your adult waitlist entry is saved securely in GameHub&apos;s database. Automated
+            confirmation emails and live Minecraft servers are not active yet, and no payment is
+            taken.
           </p>
         </div>
       </div>
+
+      {submitError && (
+        <div
+          role="alert"
+          className="rounded-xl bg-[#2B1F20] border border-[#D6898D]/60 p-3.5 text-xs sm:text-sm text-[#FCEAEA] flex items-start gap-2.5"
+        >
+          <AlertCircle className="w-4 h-4 text-[#F5B5B8] shrink-0 mt-0.5" aria-hidden="true" />
+          <span>{submitError}</span>
+        </div>
+      )}
 
       {errorCount > 0 && (
         <div
@@ -325,7 +350,7 @@ export const BetaSignupForm: React.FC = () => {
               className="mt-0.5 w-5 h-5 accent-[#2DAE6D] shrink-0"
             />
             <span className="text-sm text-[#F4F8F5] leading-snug">
-              Simulated anti-bot check (replaces Cloudflare Turnstile in this local preview){' '}
+              I confirm this is a genuine parent or guardian waitlist request.{' '}
               <span className="text-[#E7BD70]">*</span>
             </span>
           </label>
@@ -345,13 +370,15 @@ export const BetaSignupForm: React.FC = () => {
       <div className="pt-2 space-y-3">
         <button
           type="submit"
-          className="w-full min-h-[48px] px-6 py-3 rounded-lg bg-[#2DAE6D] hover:bg-[#38C27D] text-[#0B1D13] font-bold text-base transition-colors cursor-pointer"
+          disabled={isSubmitting}
+          className="w-full min-h-[48px] px-6 py-3 rounded-lg bg-[#2DAE6D] hover:bg-[#38C27D] disabled:opacity-70 text-[#0B1D13] font-bold text-base transition-colors cursor-pointer disabled:cursor-wait"
         >
-          Join the Waitlist
+          {isSubmitting ? 'Saving your spot...' : 'Join the Waitlist'}
         </button>
         <p className="text-xs text-[#C5D6CB] leading-relaxed">
-          Public registration will use a secure backend, real email verification, server-side
-          validation, and approved company details.
+          Submissions are write-only and kept private to GameHub admins. Automated email
+          verification and Cloudflare Turnstile bot protection will be enabled before broad public
+          launch.
         </p>
       </div>
     </form>

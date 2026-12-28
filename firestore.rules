@@ -1,0 +1,147 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Reusable primitives
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Admin check strictly requires verified email to prevent spoofing
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'jono@jonoblackburn.com';
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 5
+        && email.size() <= 254
+        && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$');
+    }
+
+    function isValidDeviceList(devices) {
+      return devices is list
+        && devices.size() <= 7
+        && devices.hasOnly([
+          'java_pc',
+          'windows_bedrock',
+          'android',
+          'ios_ipad',
+          'playstation',
+          'xbox',
+          'nintendo_switch'
+        ]);
+    }
+
+    // Pillar 2 & 5: Standalone WaitlistEntry Validation Blueprint
+    function isValidWaitlistEntry(data) {
+      return data.keys().hasAll([
+          'emailNormalized',
+          'selectedDevices',
+          'isAdultConfirmed',
+          'acceptedTermsAndPrivacy',
+          'marketingOptIn',
+          'humanCheckConfirmed',
+          'status',
+          'source',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'emailNormalized',
+          'selectedDevices',
+          'isAdultConfirmed',
+          'acceptedTermsAndPrivacy',
+          'marketingOptIn',
+          'humanCheckConfirmed',
+          'status',
+          'source',
+          'createdAt'
+        ])
+        && isValidEmail(data.emailNormalized)
+        && isValidDeviceList(data.selectedDevices)
+        && data.isAdultConfirmed is bool && data.isAdultConfirmed == true
+        && data.acceptedTermsAndPrivacy is bool && data.acceptedTermsAndPrivacy == true
+        && data.marketingOptIn is bool
+        && data.humanCheckConfirmed is bool && data.humanCheckConfirmed == true
+        && data.status is string && data.status in ['waitlist_received', 'reviewed', 'invited']
+        && data.source is string && data.source == 'web_marketing'
+        && data.createdAt is timestamp;
+    }
+
+    // Pillar 2: Standalone UnsubscribeRequest Validation Blueprint
+    function isValidUnsubscribeRequest(data) {
+      return data.keys().hasAll(['emailNormalized', 'status', 'createdAt'])
+        && data.keys().hasOnly(['emailNormalized', 'status', 'createdAt'])
+        && isValidEmail(data.emailNormalized)
+        && data.status is string && data.status in ['opt_out_requested', 'processed']
+        && data.createdAt is timestamp;
+    }
+
+    // Adult beta waitlist registrations (write-only public create, admin-only read/manage)
+    match /waitlistEntries/{entryId} {
+      // Pillar 6 & 8: Strict PII isolation
+      allow get: if isValidId(entryId) && isAdmin();
+      allow list: if isAdmin();
+
+      // Public unauthenticated create with strict blueprint + initial status + server timestamp
+      allow create: if isValidId(entryId)
+        && isValidWaitlistEntry(incoming())
+        && incoming().status == 'waitlist_received'
+        && incoming().createdAt == request.time;
+
+      // Action-based admin update: only status or marketingOptIn may change; immutable fields locked
+      allow update: if isValidId(entryId)
+        && isAdmin()
+        && isValidWaitlistEntry(incoming())
+        && incoming().emailNormalized == existing().emailNormalized
+        && incoming().selectedDevices == existing().selectedDevices
+        && incoming().isAdultConfirmed == existing().isAdultConfirmed
+        && incoming().acceptedTermsAndPrivacy == existing().acceptedTermsAndPrivacy
+        && incoming().humanCheckConfirmed == existing().humanCheckConfirmed
+        && incoming().source == existing().source
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'marketingOptIn']);
+
+      allow delete: if isValidId(entryId) && isAdmin();
+    }
+
+    // Marketing email opt-out requests (write-only public create, admin-only read/manage)
+    match /unsubscribeRequests/{requestId} {
+      allow get: if isValidId(requestId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(requestId)
+        && isValidUnsubscribeRequest(incoming())
+        && incoming().status == 'opt_out_requested'
+        && incoming().createdAt == request.time;
+
+      allow update: if isValidId(requestId)
+        && isAdmin()
+        && isValidUnsubscribeRequest(incoming())
+        && incoming().emailNormalized == existing().emailNormalized
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+
+      allow delete: if isValidId(requestId) && isAdmin();
+    }
+  }
+}

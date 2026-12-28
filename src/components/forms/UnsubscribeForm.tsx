@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { getBrowserStorage, unsubscribeMarketing } from '../../utils/betaSimulation';
+import { persistUnsubscribeRequest } from '../../services/waitlistService';
 import { useConsent } from '../layout/ConsentContext';
 
 export const UnsubscribeForm: React.FC = () => {
@@ -8,18 +8,30 @@ export const UnsubscribeForm: React.FC = () => {
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [confirmedMsg, setConfirmedMsg] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    const res = unsubscribeMarketing(email, getBrowserStorage());
-    if (!res.ok) {
-      setError(res.error ?? 'Invalid email');
-      setConfirmedMsg(null);
-      return;
-    }
+    if (isSubmitting) return;
+
     setError(null);
-    setConfirmedMsg(res.message ?? null);
-    trackEvent('marketing_consent_changed', '/unsubscribe', { optedIn: false });
+    setConfirmedMsg(null);
+    setIsSubmitting(true);
+
+    try {
+      const res = await persistUnsubscribeRequest(email);
+      if (!res.ok) {
+        setError(res.error ?? 'Invalid email');
+        return;
+      }
+      setConfirmedMsg(res.message ?? null);
+      setEmail('');
+      trackEvent('marketing_consent_changed', '/unsubscribe', { optedIn: false });
+    } catch {
+      setError('We could not save your opt-out request right now. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -28,8 +40,8 @@ export const UnsubscribeForm: React.FC = () => {
       noValidate
       className="rounded-2xl bg-[#20372A] border border-[#2F4F3D] p-6 sm:p-8 space-y-5"
     >
-      <p className="text-xs font-semibold text-[#E7BD70]">
-        Development Preview: Simulated Marketing Opt-Out
+      <p className="text-xs font-semibold text-[#A8ECC8]">
+        Secure Opt-Out Storage Active
       </p>
 
       {confirmedMsg && (
@@ -65,9 +77,10 @@ export const UnsubscribeForm: React.FC = () => {
 
       <button
         type="submit"
-        className="min-h-[46px] px-6 py-2.5 rounded-lg bg-[#2DAE6D] hover:bg-[#38C27D] text-[#0B1D13] font-bold text-sm transition-colors cursor-pointer"
+        disabled={isSubmitting}
+        className="min-h-[46px] px-6 py-2.5 rounded-lg bg-[#2DAE6D] hover:bg-[#38C27D] disabled:opacity-70 text-[#0B1D13] font-bold text-sm transition-colors cursor-pointer disabled:cursor-wait"
       >
-        Opt Out of Marketing Updates
+        {isSubmitting ? 'Saving request...' : 'Opt Out of Marketing Updates'}
       </button>
     </form>
   );

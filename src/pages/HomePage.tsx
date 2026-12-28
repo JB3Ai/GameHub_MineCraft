@@ -28,9 +28,9 @@ export const HomePage: React.FC = () => {
       <HowItWorks compact />
       <FamilySafetyPreview />
       <CrossPlayMatrix compact />
-      <WorldCatalogue previewLimit={4} />
-      <AiAndIsikoloRoadmap concise />
+      <WorldCatalogue previewLimit={8} />
       <FAQ />
+      <AiAndIsikoloRoadmap concise />
       <BetaWaitlistBanner />
     </MarketingLayout>
   );

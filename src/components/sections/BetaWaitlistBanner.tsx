@@ -15,10 +15,9 @@ export const BetaWaitlistBanner: React.FC = () => {
               Built in South Africa. Made for families everywhere.
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#C5D6CB] leading-relaxed">
-              GameHub is being designed with South African families in mind, prioritising simple
-              setup, understandable instructions and accessible parent controls. English (South
-              Africa) is active now, with additional South African language options planned. Be
-              first to hear when GameHub launches.
+              Be among the first families to explore GameHub. Join our waitlist and hear when beta
+              invitations open. Built in South Africa with simple setup, clear parent controls, and
+              additional South African language options planned.
             </p>
           </div>
 

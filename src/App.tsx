@@ -3,7 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { testConnection } from './lib/firebase';
 import { ErrorBoundary } from './components/layout/ErrorBoundary';
 import { ConsentProvider } from './components/layout/ConsentContext';
 import { HomePage } from './pages/HomePage';
@@ -24,6 +26,10 @@ import { UnsubscribePage } from './pages/UnsubscribePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
+  useEffect(() => {
+    void testConnection();
+  }, []);
+
   return (
     <ErrorBoundary>
       <ConsentProvider>

@@ -32,10 +32,9 @@ export const WorldCatalogue: React.FC<{ previewLimit?: number }> = ({ previewLim
               Castles, cities, villages. Where will you explore?
             </h2>
             <p className="mt-3 text-base text-[#C5D6CB] leading-relaxed">
-              Look forward to an exciting mix of Survival, Creative, Adventure and Challenge worlds,
-              or plan to upload compatible Minecraft Java worlds you already own. Worlds shown here
-              are planned for beta and are not downloadable or playable yet. Automatic Bedrock
-              world imports are not supported.
+              Explore planned concepts for castles, coastal villages, lively cities and forest
+              treehouses, or bring a compatible Minecraft Java world your family already owns.
+              Concepts shown here are planned for beta and not downloadable yet.
             </p>
           </div>
 
@@ -67,7 +66,7 @@ export const WorldCatalogue: React.FC<{ previewLimit?: number }> = ({ previewLim
 
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {items.map((world) => (
-            <WorldCard key={world.id} world={world} />
+            <WorldCard key={world.id} world={world} compact={Boolean(previewLimit)} />
           ))}
         </div>
 
@@ -77,7 +76,7 @@ export const WorldCatalogue: React.FC<{ previewLimit?: number }> = ({ previewLim
               to="/worlds"
               className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg border border-[#2F4F3D] bg-[#20372A] hover:bg-[#284434] text-sm font-semibold text-[#F4F8F5] transition-colors"
             >
-              See All Planned Worlds
+              View World Details &amp; Requirements
             </Link>
           </div>
         )}
